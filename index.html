@@ -531,11 +531,36 @@
                 <h1>What's your monthly payment volume?</h1>
                 <p>Help us understand your business so we can provide the best onboarding experience tailored to your needs.</p>
 
-                <div class="input-section">
-                    <div class="input-group">
-                        <label>Monthly Payment Volume</label>
-                        <div class="input-prefix">
-                            <input type="text" id="paymentVolume" placeholder="50,000" />
+                <div class="choice-cards">
+                    <div class="choice-card" data-volume="25000">
+                        <div class="choice-icon"><span class="material-icons">store</span></div>
+                        <div class="choice-content">
+                            <h3>$0 - $30k</h3>
+                            <p>Small business volume</p>
+                        </div>
+                    </div>
+
+                    <div class="choice-card" data-volume="35000">
+                        <div class="choice-icon"><span class="material-icons">business</span></div>
+                        <div class="choice-content">
+                            <h3>$30k - $40k</h3>
+                            <p>Growing business volume</p>
+                        </div>
+                    </div>
+
+                    <div class="choice-card" data-volume="45000">
+                        <div class="choice-icon"><span class="material-icons">trending_up</span></div>
+                        <div class="choice-content">
+                            <h3>$40k - $50k</h3>
+                            <p>Established business volume</p>
+                        </div>
+                    </div>
+
+                    <div class="choice-card" data-volume="75000">
+                        <div class="choice-icon"><span class="material-icons">apartment</span></div>
+                        <div class="choice-content">
+                            <h3>$50k+</h3>
+                            <p>Enterprise volume</p>
                         </div>
                     </div>
                 </div>
@@ -754,20 +779,6 @@
         const continueBtn = document.getElementById('continueBtn');
         const backBtn = document.getElementById('backBtn');
         const progressFill = document.getElementById('progressFill');
-        const paymentVolumeInput = document.getElementById('paymentVolume');
-
-        // Format currency input
-        paymentVolumeInput.addEventListener('input', (e) => {
-            let value = e.target.value.replace(/[^0-9]/g, '');
-            if (value) {
-                e.target.value = parseInt(value).toLocaleString();
-                paymentVolume = parseInt(value);
-                continueBtn.disabled = false;
-            } else {
-                continueBtn.disabled = true;
-                paymentVolume = 0;
-            }
-        });
 
         // Time slot selection
         document.querySelectorAll('.time-slot').forEach(slot => {
@@ -786,7 +797,9 @@
                 parent.querySelectorAll('.choice-card').forEach(c => c.classList.remove('selected'));
                 card.classList.add('selected');
 
-                if (currentStep === 3) {
+                if (currentStep === 1) {
+                    paymentVolume = parseInt(card.dataset.volume);
+                } else if (currentStep === 3) {
                     menuStatus = card.dataset.choice;
                 } else if (currentStep === 4) {
                     buildMethod = card.dataset.choice;
